@@ -26,6 +26,16 @@ dnf5 install -y xr-hardware
 
 systemctl enable podman.socket
 
+### Valance
+VALANCE_COMMIT=d2ecf6a04d3b5d4f752bfae5a4af85ddc6f35884
+VALANCE_DIR=/usr/share/plasma/plasmoids/io.github.aurora_stfm.valance
+
+git clone https://github.com/Aurora-StFM/valance-kp.git /tmp/valance
+git -C /tmp/valance checkout "$VALANCE_COMMIT"
+mkdir -p "$VALANCE_DIR"
+cp -r /tmp/valance/package/. "$VALANCE_DIR/"
+test -f "$VALANCE_DIR/metadata.json"
+
 ### Branding
 sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="Bauxite"/' /usr/lib/os-release
 sed -i 's/^Name=.*/Name=Bauxite/' /etc/xdg/kcm-about-distrorc

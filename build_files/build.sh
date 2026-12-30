@@ -43,3 +43,8 @@ sed -i 's/^Name=.*/Name=Bauxite/' /etc/xdg/kcm-about-distrorc
 # Abort build if edits failed
 grep -q '^PRETTY_NAME="Bauxite"$' /usr/lib/os-release
 grep -q '^Name=Bauxite$' /etc/xdg/kcm-about-distrorc
+
+### Add Valance to the default panel
+PANEL_LAYOUT=/usr/share/plasma/layout-templates/org.kde.plasma.desktop.defaultPanel/contents/layout.js
+sed -i '/^panel.addWidget("org.kde.plasma.systemtray")/i panel.addWidget("io.github.aurora_stfm.valance")' "$PANEL_LAYOUT"
+grep -q 'io.github.aurora_stfm.valance' "$PANEL_LAYOUT"

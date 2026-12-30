@@ -25,3 +25,11 @@ dnf5 install -y xr-hardware
 #### Example for enabling a System Unit File
 
 systemctl enable podman.socket
+
+### Branding
+sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="Bauxite"/' /usr/lib/os-release
+sed -i 's/^Name=.*/Name=Bauxite/' /etc/xdg/kcm-about-distrorc
+
+# Abort build if edits failed
+grep -q '^PRETTY_NAME="Bauxite"$' /usr/lib/os-release
+grep -q '^Name=Bauxite$' /etc/xdg/kcm-about-distrorc
